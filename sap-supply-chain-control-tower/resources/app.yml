@@ -1,0 +1,41 @@
+resources:
+  apps:
+    control_tower:
+      name: sap-control-tower
+      description: Predicts late SAP purchase orders and records planners' decisions
+      source_code_path: ..
+      # Queries run as the signed-in user, so their Unity Catalog permissions apply.
+      user_api_scopes:
+        - sql
+        - dashboards.genie
+      config:
+        command: ["python", "-m", "control_tower.api"]
+        env:
+          - name: PYTHONPATH
+            value: src
+          - name: CONTROL_TOWER_BACKEND
+            value: databricks
+          - name: CATALOG
+            value: ${var.catalog}
+          - name: SCHEMA
+            value: ${resources.schemas.control_tower.name}
+          - name: GENIE_SPACE_ID
+            value: ${var.genie_space_id}
+          - name: EXPLAIN_ENDPOINT
+            value: ${var.explain_endpoint}
+          - name: CONTRACT_INDEX
+            value: ${var.contract_index}
+          - name: DATABRICKS_WAREHOUSE_ID
+            value_from: warehouse
+          - name: LAKEBASE_ENDPOINT
+            value_from: postgres
+      resources:
+        - name: warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: postgres
+          postgres:
+            branch: ${var.postgres_branch}
+            database: ${var.postgres_database}
+            permission: CAN_CONNECT_AND_CREATE

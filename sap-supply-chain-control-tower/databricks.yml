@@ -1,0 +1,37 @@
+bundle:
+  name: sap_control_tower
+
+include:
+  - resources/*.yml
+
+artifacts:
+  package:
+    type: whl
+    build: uv build --wheel
+
+variables:
+  catalog:
+    description: An existing Unity Catalog catalog
+  schema:
+    description: Schema to create for this project
+    default: sap_control_tower
+  warehouse_id:
+    description: SQL warehouse the app uses
+  postgres_branch:
+    description: "Lakebase branch: projects/<project>/branches/<branch>"
+  postgres_database:
+    description: "Lakebase database: projects/<project>/branches/<branch>/databases/<database-id>"
+  genie_space_id:
+    description: Optional. Turns on free-form questions
+    default: ""
+  explain_endpoint:
+    description: Optional. A chat model serving endpoint that rewrites explanations
+    default: ""
+  contract_index:
+    description: Optional. An AI Search index over contract_clauses, as catalog.schema.index
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true

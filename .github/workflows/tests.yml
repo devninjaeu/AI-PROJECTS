@@ -1,0 +1,43 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [sap-mcp-server, enterprise-knowledge-search, sap-supply-chain-control-tower]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: kstest
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    env:
+      UV_PYTHON: "3.12"
+      TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/kstest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --all-extras
+      - run: uv run --all-extras ruff check .
+      - run: uv run --all-extras pytest
+      - if: matrix.project == 'sap-supply-chain-control-tower'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - if: matrix.project == 'sap-supply-chain-control-tower'
+        run: uv run --all-extras --group spark pytest tests/test_spark.py

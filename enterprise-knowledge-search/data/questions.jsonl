@@ -1,0 +1,30 @@
+{"question": "How many holidays do I get per year?", "expected": "hr/annual-leave.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Can I keep vacation days I did not use?", "expected": "hr/annual-leave.md", "groups": ["all-staff"], "restricted": false}
+{"question": "My partner and I are adopting a child, how long can I be off?", "expected": "hr/parental-leave.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Can I start back part time after having a baby?", "expected": "hr/parental-leave.md", "groups": ["all-staff"], "restricted": false}
+{"question": "May I spend a month working from Spain?", "expected": "hr/remote-work.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Will the company pay for my desk chair?", "expected": "hr/remote-work.md", "groups": ["all-staff"], "restricted": false}
+{"question": "What is the E4 pay range?", "expected": "hr/salary-bands.md", "groups": ["all-staff", "hr"], "restricted": true}
+{"question": "Who signs off pay above the top of someone's band?", "expected": "hr/salary-bands.md", "groups": ["all-staff", "hr"], "restricted": true}
+{"question": "How fast must we respond when somebody reports bullying?", "expected": "hr/investigations.md", "groups": ["all-staff", "hr"], "restricted": true}
+{"question": "How much can I spend on a hotel in Paris?", "expected": "finance/travel-expenses.md", "groups": ["all-staff"], "restricted": false}
+{"question": "When can I fly business?", "expected": "finance/travel-expenses.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Who has to agree to a 30,000 euro order?", "expected": "finance/purchasing-approvals.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Is it okay to break a big order into smaller ones?", "expected": "finance/purchasing-approvals.md", "groups": ["all-staff"], "restricted": false}
+{"question": "What does payment block R mean?", "expected": "finance/invoice-blocks.md", "groups": ["all-staff", "finance"], "restricted": true}
+{"question": "When do I use MRBR?", "expected": "finance/invoice-blocks.md", "groups": ["all-staff", "finance"], "restricted": true}
+{"question": "The supplier charged slightly more than the PO, is that accepted?", "expected": "finance/invoice-blocks.md", "groups": ["all-staff", "finance"], "restricted": true}
+{"question": "What is MR11 for?", "expected": "finance/month-end.md", "groups": ["all-staff", "finance"], "restricted": true}
+{"question": "How do we lock the books?", "expected": "finance/month-end.md", "groups": ["all-staff", "finance"], "restricted": true}
+{"question": "How much are we paying for the sensor company?", "expected": "finance/acquisition.md", "groups": ["all-staff", "executives"], "restricted": true}
+{"question": "When does the board decide on Falcon?", "expected": "finance/acquisition.md", "groups": ["all-staff", "executives"], "restricted": true}
+{"question": "I can't log in and my phone is gone", "expected": "it/password-reset.md", "groups": ["all-staff"], "restricted": false}
+{"question": "How long does my password have to be?", "expected": "it/password-reset.md", "groups": ["all-staff"], "restricted": false}
+{"question": "Customers can't access the product, how serious is that?", "expected": "it/incident-response.md", "groups": ["all-staff", "engineering"], "restricted": true}
+{"question": "Should I debug first or undo the deployment?", "expected": "it/incident-response.md", "groups": ["all-staff", "engineering"], "restricted": true}
+{"question": "PG-4012", "expected": "it/database-recovery.md", "groups": ["all-staff", "engineering"], "restricted": true}
+{"question": "How much data could we lose in a crash?", "expected": "it/database-recovery.md", "groups": ["all-staff", "engineering"], "restricted": true}
+{"question": "I think I got a phishing email", "expected": "it/security-reporting.md", "groups": ["all-staff"], "restricted": false}
+{"question": "I left my laptop on the train", "expected": "it/security-reporting.md", "groups": ["all-staff"], "restricted": false}
+{"question": "What limit on damages should we agree to?", "expected": "legal/contract-review.md", "groups": ["all-staff", "legal"], "restricted": true}
+{"question": "How much notice must a client give to end a contract?", "expected": "legal/contract-review.md", "groups": ["all-staff", "legal"], "restricted": true}

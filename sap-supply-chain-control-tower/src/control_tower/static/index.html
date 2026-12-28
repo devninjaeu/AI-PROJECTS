@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supply Chain Control Tower</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Supply Chain Control Tower</h1>
+    <p id="platform"></p>
+  </header>
+  <main>
+    <section id="summary" aria-label="Summary"></section>
+    <form id="ask">
+      <label for="question">Ask about your orders</label>
+      <div class="row">
+        <input id="question" list="suggestions" required minlength="3" maxlength="500" autocomplete="off"
+               placeholder="Which suppliers have the most value at risk?">
+        <datalist id="suggestions"></datalist>
+        <button>Ask</button>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+    </form>
+    <div class="columns">
+      <section class="orders">
+        <h2>Open orders by value at risk</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Order</th><th>Supplier</th><th>Material</th><th>Due</th><th class="num">Value</th><th>Risk</th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="detail" aria-live="polite"><p class="hint">Select an order to see why it is at risk and what to do.</p></section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

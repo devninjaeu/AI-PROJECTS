@@ -1,0 +1,53 @@
+resources:
+  schemas:
+    control_tower:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: SAP supply chain control tower
+
+  pipelines:
+    transform:
+      name: sap-control-tower-transform
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.control_tower.name}
+      serverless: true
+      root_path: ../pipeline
+      libraries:
+        - glob:
+            include: ../pipeline/**
+      environment:
+        dependencies:
+          - --editable ${workspace.file_path}
+
+  jobs:
+    refresh:
+      name: sap-control-tower-refresh
+      max_concurrent_runs: 1
+      # Development targets pause schedules automatically.
+      schedule:
+        quartz_cron_expression: "0 17 5 * * ?"
+        timezone_id: UTC
+      tasks:
+        # Replace this task with your SAP ingestion: it only has to fill the raw_* tables.
+        - task_key: load_demo_data
+          environment_key: python
+          spark_python_task:
+            python_file: ../jobs/load_demo_data.py
+            parameters: ["${var.catalog}", "${resources.schemas.control_tower.name}"]
+        - task_key: transform
+          depends_on: [{ task_key: load_demo_data }]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.transform.id}
+        - task_key: train_and_score
+          depends_on: [{ task_key: transform }]
+          environment_key: python
+          spark_python_task:
+            python_file: ../jobs/train_and_score.py
+            parameters: ["${var.catalog}", "${resources.schemas.control_tower.name}"]
+      environments:
+        - environment_key: python
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../dist/*.whl
+              - mlflow>=3

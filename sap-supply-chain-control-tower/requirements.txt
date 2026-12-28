@@ -1,0 +1,8 @@
+# Installed by Databricks Apps. Local development uses pyproject.toml.
+fastapi>=0.115
+uvicorn>=0.32
+pandas>=2.2,<3
+scikit-learn>=1.5
+databricks-sdk>=0.81
+databricks-sql-connector[pyarrow]>=4
+psycopg[binary]>=3.2
